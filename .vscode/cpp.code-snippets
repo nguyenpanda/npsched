@@ -1,0 +1,116 @@
+{
+    "NPSched SPDX File Header": {
+        "prefix": "nps_header",
+        "body": [
+            "// SPDX-FileCopyrightText: ${CURRENT_YEAR} Tuong Nguyen Ha <nguyenpanda.com>",
+            "// SPDX-License-Identifier: MIT",
+            "",
+            "/**",
+            " * @file    ${TM_FILENAME}",
+            " * @author  Tuong Nguyen Ha (nguyenpanda)",
+            " * @brief   ${1:Brief description of the file functionality}",
+            " * @date    ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+            " * @version ${2:0.0.0}",
+            " * ",
+            " * @copyright Copyright (c) ${CURRENT_YEAR} Tuong Nguyen Ha (nguyenpanda)",
+            " */",
+            "",
+            "$0"
+        ],
+        "description": "Inserts the standard NPSched SPDX license and Doxygen file header"
+    },
+    "NPSched Class Template": {
+        "prefix": "nps_class",
+        "body": [
+            "/**",
+            " * @class   ${1:ClassName}",
+            " * @brief   ${2:Short description of the class}.",
+            " * ",
+            " * @details ${3:Detailed description of the class responsibilities and usage}.",
+            " */",
+            "class ${1:ClassName} {",
+            "public:",
+            "    /** @brief Default constructor */",
+            "    explicit ${1:ClassName}() = default;",
+            "",
+            "    /** @brief Default destructor */",
+            "    ~${1:ClassName}() = default;",
+            "",
+            "    /** @note Disable copy for HPC performance (avoid accidental overhead) */",
+            "    ${1:ClassName}(const ${1:ClassName}&) = delete;",
+            "    ${1:ClassName}& operator=(const ${1:ClassName}&) = delete;",
+            "",
+            "private:",
+            "    $0",
+            "};"
+        ],
+        "description": "Professional C++ class with Doxygen documentation and copy-disabled"
+    },
+    "NPSched Function Template": {
+        "prefix": "nps_func",
+        "body": [
+            "/**",
+            " * @brief   ${1:Short description of function}",
+            " * ",
+            " * @details ${2:More detailed description of the function's logic}.",
+            " * ",
+            " * @param   ${3:param_name} ${4:Parameter description}.",
+            " * @return  ${5:void} ${6:Return value description}.",
+            " * @throw   ${7:Exception description (optional)}",
+            " * @pre     ${8:Pre-conditions (optional)}",
+            " * @post    ${9:Post-conditions (optional)}",
+            " */",
+            "${5:void} ${10:function_name}(${3:int param_name}) {",
+            "    $0",
+            "}"
+        ],
+        "description": "Standard function with full Doxygen documentation tags"
+    },
+    "NPSched Header Guard": {
+        "prefix": "nps_guard",
+        "body": [
+            "#ifndef ${1:MACRO_NAME}_H",
+            "#define ${1:MACRO_NAME}_H",
+            "",
+            "$0",
+            "",
+            "#endif // ${1:MACRO_NAME}_H"
+        ],
+        "description": "Auto-uppercasing Header Guard"
+    },
+    "NPSched Namespace": {
+        "prefix": "nps_namespace",
+        "body": [
+            "/** @namespace ${1:npsched} */",
+            "namespace ${1:npsched} {",
+            "",
+            "$0",
+            "",
+            "} // namespace ${1:npsched}"
+        ],
+        "description": "C++ Namespace with Doxygen documentation"
+    },
+    "NPSched SIMD Check": {
+        "prefix": "nps_simd",
+        "body": [
+            "/**",
+            " * @brief SIMD Optimized architecture check.",
+            " * Detects and switches between AVX-512, x86 (AVX2), and ARM (NEON) code paths.",
+            " */",
+            "#if defined(NPSCHED_HAS_AVX512)",
+            "    // AVX-512 optimized path (Maximum Performance)",
+            "    ${1:// _mm512_...}",
+            "#elif defined(NPSCHED_ARCH_X86)",
+            "    // AVX2/FMA optimized path",
+            "    ${2:// _mm256_...}",
+            "#elif defined(NPSCHED_ARCH_ARM)",
+            "    // ARM NEON/SVE optimized path",
+            "    ${3:// vld1q_...}",
+            "#else",
+            "    // Generic C++ fallback path",
+            "    $0",
+            "#endif"
+        ],
+        "description": "Doxygen documented SIMD architecture switch"
+    }
+}

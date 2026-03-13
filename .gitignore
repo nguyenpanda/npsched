@@ -1,0 +1,72 @@
+# --- Build Artifacts ---
+build/
+bin-debug/
+bin-release/
+out/
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.dll
+*.dylib
+*.exe
+*.out
+*.app
+
+# --- Dependencies ---
+# Ignore installed artifacts and FetchContent temp files
+external/install/
+external/*-build/
+external/*-tmp/
+# Explicitly allow submodules
+!external/googletest/
+!external/googlebenchmark/
+
+# --- CMake ---
+...
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+Makefile
+_deps/
+
+# --- Doxygen Documentation ---
+html/
+doc/html/
+doc/latex/
+doc/xml/
+doc/rtf/
+doc/man/
+*.tag
+
+# --- IDEs & Editors ---
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+.history/
+*.swp
+*.swo
+*~
+.idea/
+.clion.source.config
+cmake-build-*/
+*.sublime-project
+*.sublime-workspace
+
+# --- OS Specific ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- Project Specific ---
+.note/
